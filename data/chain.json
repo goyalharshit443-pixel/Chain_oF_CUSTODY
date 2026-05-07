@@ -1,0 +1,188 @@
+[
+  {
+    "index": 0,
+    "timestamp": "2026-02-16T15:00:28.973825",
+    "evidence_hash": "0",
+    "metadata": {
+      "note": "genesis"
+    },
+    "prev_hash": "0",
+    "hash": "c2e31ebe162f6505e599f6295b54664d426be3279ec7d50fcff1169acc5e9792"
+  },
+  {
+    "index": 1,
+    "timestamp": "2026-02-16T15:00:47.241168",
+    "evidence_hash": "9319ea9ed415039ad08eff42972b32ffa426c9a699e6663b7395e6f37f10c067",
+    "metadata": {
+      "case_id": "CASE-2024-001",
+      "officer": "Officer Smith",
+      "description": "Test evidence for system verification",
+      "original_filename": "test_evidence.txt"
+    },
+    "prev_hash": "c2e31ebe162f6505e599f6295b54664d426be3279ec7d50fcff1169acc5e9792",
+    "hash": "b17f12d13d807559bf1d47edb12761e144ab79497cce2e29673389c8e080610d"
+  },
+  {
+    "index": 2,
+    "timestamp": "2026-02-16T15:30:32.553093",
+    "evidence_hash": "01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328",
+    "metadata": {
+      "case_id": "CASE-123",
+      "officer": "HARSHIT GOYAL",
+      "description": "EVIDENCE OF THEFT.\r\nThieves stole everything from a house situated in nooneknows where the situation happend.",
+      "original_filename": "Screenshot (54).png"
+    },
+    "prev_hash": "b17f12d13d807559bf1d47edb12761e144ab79497cce2e29673389c8e080610d",
+    "hash": "b54a6ddf907a30f61463cee1ac83ddd19d8f59a59ece33cc79b9181810b05128"
+  },
+  {
+    "index": 3,
+    "timestamp": "2026-02-16T15:44:14.853531",
+    "evidence_hash": "4b90c22b08ed1472b165dae40a3657b164f4281fa9b305e85e1644e3124b89d9",
+    "metadata": {
+      "case_id": "CASE-2026-001-THEFT",
+      "officer": "Officer Smith",
+      "description": "Fingerprint comparison",
+      "original_filename": "sim_evidence_0_1771256654.778332.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "b54a6ddf907a30f61463cee1ac83ddd19d8f59a59ece33cc79b9181810b05128",
+    "hash": "9a83b8cfe28391b2b76e2fe87ec2106436d109c20126caffb7081917eeb2d459"
+  },
+  {
+    "index": 4,
+    "timestamp": "2026-02-16T15:44:14.941913",
+    "evidence_hash": "4256356ee075223e5f0c5e5e9f1f56b3b8cc595cd156e74659803955ae9c8239",
+    "metadata": {
+      "case_id": "CASE-2026-005-ARSON",
+      "officer": "Officer Williams",
+      "description": "Blood sample analysis",
+      "original_filename": "sim_evidence_1_1771256654.885271.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "9a83b8cfe28391b2b76e2fe87ec2106436d109c20126caffb7081917eeb2d459",
+    "hash": "7f8fa6f1a6f6e8038d30b62390a8cf01ce1438440f3ec79cc2f87e29fc85d025"
+  },
+  {
+    "index": 5,
+    "timestamp": "2026-02-16T15:44:15.025305",
+    "evidence_hash": "fa8f03def84ae6121554e08cf565a0a730056e9f466ac8db3707454fc3e0edc6",
+    "metadata": {
+      "case_id": "CASE-2026-003-BURGLARY",
+      "officer": "Officer Williams",
+      "description": "Surveillance footage excerpt",
+      "original_filename": "sim_evidence_2_1771256654.966219.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "7f8fa6f1a6f6e8038d30b62390a8cf01ce1438440f3ec79cc2f87e29fc85d025",
+    "hash": "db4802b9ed9324476a95dc7f99ed2ec61cf3819515599e4c53cc3d3ed6239a7e"
+  },
+  {
+    "index": 6,
+    "timestamp": "2026-02-16T15:44:15.110651",
+    "evidence_hash": "4f7291706d6e062da4756c619c328a9280b0031b22ffcdb9681e1ca652eb6250",
+    "metadata": {
+      "case_id": "CASE-2026-005-ARSON",
+      "officer": "Officer Brown",
+      "description": "Surveillance footage excerpt",
+      "original_filename": "sim_evidence_3_1771256655.051836.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "db4802b9ed9324476a95dc7f99ed2ec61cf3819515599e4c53cc3d3ed6239a7e",
+    "hash": "dab7fc31a524856de06dcc8aaf9c591f6f3df9f3addf18a1e494c59253511558"
+  },
+  {
+    "index": 7,
+    "timestamp": "2026-02-16T15:44:15.197625",
+    "evidence_hash": "f7429d0c4f4970561064000062c049e8ef89737e73f2b9d36ff4671d29f7789f",
+    "metadata": {
+      "case_id": "CASE-2026-003-BURGLARY",
+      "officer": "Officer Brown",
+      "description": "Crime scene photograph",
+      "original_filename": "sim_evidence_4_1771256655.139833.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "dab7fc31a524856de06dcc8aaf9c591f6f3df9f3addf18a1e494c59253511558",
+    "hash": "d8977d9795e1fb3560fb09d0add0258450ccb2aa15253889fdceb0f61adc2990"
+  },
+  {
+    "index": 8,
+    "timestamp": "2026-02-16T17:22:42.343990",
+    "evidence_hash": "bd2c510958dd6f127c902aea296733e2bf344e4af5e51828cb466015fa112bb2",
+    "metadata": {
+      "case_id": "CASE-2026-001-THEFT",
+      "officer": "Officer Johnson",
+      "description": "Surveillance footage excerpt",
+      "original_filename": "sim_evidence_0_1771262562.305631.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "d8977d9795e1fb3560fb09d0add0258450ccb2aa15253889fdceb0f61adc2990",
+    "hash": "0783b94968cc73ae92e2bfba88ed56773e9a7e1eddb5061c53369b6887acf097"
+  },
+  {
+    "index": 9,
+    "timestamp": "2026-02-16T17:22:42.391499",
+    "evidence_hash": "bd1b89921bd96ff1fa7e80b9676ff7eec3bb0ea11a4636ef50af541672675bc8",
+    "metadata": {
+      "case_id": "CASE-2026-001-THEFT",
+      "officer": "Officer Johnson",
+      "description": "Witness statement document",
+      "original_filename": "sim_evidence_1_1771262562.358664.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "0783b94968cc73ae92e2bfba88ed56773e9a7e1eddb5061c53369b6887acf097",
+    "hash": "b725f614796fe47bcb9741b435719086f1274cdd7f0f41f1a8150b25675e4b56"
+  },
+  {
+    "index": 10,
+    "timestamp": "2026-02-16T17:22:42.443271",
+    "evidence_hash": "6468c777cf854145e15b71822e334416e821c2946d03362c6d7125c2e91a9650",
+    "metadata": {
+      "case_id": "CASE-2026-001-THEFT",
+      "officer": "Officer Brown",
+      "description": "Digital evidence extraction",
+      "original_filename": "sim_evidence_2_1771262562.404979.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "b725f614796fe47bcb9741b435719086f1274cdd7f0f41f1a8150b25675e4b56",
+    "hash": "d5cfa962b65c9bdaf0417026fba0860b2b97166971cb8ade7b750d6959b0d480"
+  },
+  {
+    "index": 11,
+    "timestamp": "2026-02-16T17:22:42.490239",
+    "evidence_hash": "4b1da27f036f039727a05030f756e66307b8de5ca50d6833d8ead42a48e3c021",
+    "metadata": {
+      "case_id": "CASE-2026-003-BURGLARY",
+      "officer": "Officer Brown",
+      "description": "Digital evidence extraction",
+      "original_filename": "sim_evidence_3_1771262562.457851.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "d5cfa962b65c9bdaf0417026fba0860b2b97166971cb8ade7b750d6959b0d480",
+    "hash": "5deb923706ae55c82a65bcbd1566b1386cc805db03d9debff31687b0b0bddee9"
+  },
+  {
+    "index": 12,
+    "timestamp": "2026-02-16T17:22:42.539692",
+    "evidence_hash": "33f020e0d59a4a62414fba85d1380a2ebddff6a9deea0366671212e53cd274b4",
+    "metadata": {
+      "case_id": "CASE-2026-003-BURGLARY",
+      "officer": "Officer Smith",
+      "description": "Digital evidence extraction",
+      "original_filename": "sim_evidence_4_1771262562.507258.txt",
+      "submitted_by": "admin",
+      "simulation": true
+    },
+    "prev_hash": "5deb923706ae55c82a65bcbd1566b1386cc805db03d9debff31687b0b0bddee9",
+    "hash": "259350be020c080d01b57a9e6d75c491cbb27fe8dfe29cdc2c84ab2f6d5913a0"
+  }
+]

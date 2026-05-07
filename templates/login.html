@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Evidence Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #0d1117;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        .glow-effect {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            background: #00ff00;
+            top: 10%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glow-2 {
+            background: #00ff00;
+            bottom: 10%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .login-container {
+            position: relative;
+            background: #161b22;
+            padding: 40px;
+            border-radius: 6px;
+            box-shadow: 0 8px 32px rgba(0, 255, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            border: 2px solid #00ff00;
+            z-index: 10;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            width: 60px;
+            height: 60px;
+            background: #0d1117;
+            border: 2px solid #00ff00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+        }
+
+        .login-header h1 {
+            font-size: 24px;
+            color: #00ff00;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .login-header p {
+            color: #8b949e;
+            font-size: 10px;
+            margin: 5px 0 0 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #00ff00;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: 0.3s;
+            background: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Courier New', monospace;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #00ff00;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+            background: #161b22;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: #0d1117;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        input[type="submit"]:hover {
+            background: #00ff00;
+            color: #0d1117;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .error {
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid #f85149;
+            color: #f85149;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .credentials {
+            background: rgba(0, 255, 0, 0.05);
+            border-left: 2px solid #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 30px;
+            font-size: 11px;
+        }
+
+        .credentials strong {
+            color: #00ff00;
+            display: block;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+        }
+
+        .credentials p {
+            margin: 5px 0;
+            color: #c9d1d9;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-effect glow-1"></div>
+    <div class="glow-effect glow-2"></div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <div class="badge">🔒</div>
+            <h1>EVIDENCE CHAIN</h1>
+            <p>Blockchain Evidence Management</p>
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <input type="submit" value="Sign In">
+        </form>
+
+        <div class="credentials">
+            <strong>>> Demo Credentials</strong>
+            <p>admin / admin123</p>
+            <p>forensic1 / forensic123</p>
+            <p>lawyer1 / lawyer123</p>
+        </div>
+    </div>
+</body>
+</html>

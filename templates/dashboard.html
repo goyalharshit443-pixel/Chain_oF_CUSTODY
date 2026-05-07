@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Evidence Management System{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+    <div class="stat-card">
+        <div class="stat-number">{{ [chain_length - 1, 0]|max }}</div>
+        <div class="stat-label">Evidence Items</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ chain_length }}</div>
+        <div class="stat-label">Total Blocks</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ activity_log|length }}</div>
+        <div class="stat-label">Recent Activities</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">📊 Recent System Activity</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if activity_log %}
+                {% for activity in activity_log %}
+                <tr>
+                    <td>{{ activity.timestamp[:19] }}</td>
+                    <td><strong>{{ activity.user }}</strong></td>
+                    <td>
+                        <span class="action-badge action-{{ activity.action|lower }}">
+                            {{ activity.action }}
+                        </span>
+                    </td>
+                    <td style="font-size: 13px; color: #8b949e;">{{ activity.details }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #8b949e;">No activities yet</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="/" class="btn btn-primary">📤 Upload Evidence</a>
+    <a href="/chain" class="btn btn-primary">🔗 View Blockchain</a>
+    <a href="/activity" class="btn btn-primary">📋 Full Activity Log</a>
+    {% if role == 'admin' %}
+    <a href="/admin" class="btn btn-success">⚙️ Admin Panel</a>
+    <a href="/simulation" class="btn btn-warning">🎯 Run Simulation</a>
+    {% endif %}
+</div>
+
+<style>
+    .stat-card {
+        background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+        padding: 20px;
+        border-radius: 6px;
+        color: var(--accent);
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 255, 0, 0.1);
+        border: 1px solid var(--accent);
+    }
+    .stat-number {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+    }
+    .stat-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.8;
+    }
+    .action-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 3px;
+        font-size: 10px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: 'Courier New', monospace;
+    }
+    .action-login { background: rgba(63, 185, 80, 0.2); color: #3fb950; }
+    .action-logout { background: rgba(210, 153, 34, 0.2); color: #d29922; }
+    .action-upload_evidence { background: rgba(88, 166, 255, 0.2); color: #58a6ff; }
+    .action-view_chain { background: rgba(0, 255, 0, 0.2); color: var(--accent); }
+    .action-view_activity { background: rgba(200, 200, 200, 0.1); color: #c9d1d9; }
+    .action-simulation_run { background: rgba(248, 81, 73, 0.2); color: #f85149; }
+</style>
+{% endblock %}

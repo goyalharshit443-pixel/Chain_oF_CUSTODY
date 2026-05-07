@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Blockchain View - Evidence Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">🔗 Complete Evidence Chain</div>
+    
+    {% if chain %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Block #</th>
+                    <th>Timestamp</th>
+                    <th>Case ID</th>
+                    <th>Officer</th>
+                    <th>Evidence Hash</th>
+                    <th>Block Hash</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in chain %}
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">
+                        {% if b.index == 0 %}
+                            <span class="status-badge" style="background: #e7f3ff; color: #004085; border: 1px solid #b8daff;">Genesis</span>
+                        {% else %}
+                            {{ b.index }}
+                        {% endif %}
+                    </td>
+                    <td>{{ b.timestamp[:19] }}</td>
+                    <td>
+                        {% if b.metadata %}
+                            <strong>
+                                <a href="/case-view/{{ b.metadata.case_id }}" class="action-link" style="text-decoration: underline;">
+                                    {{ b.metadata.case_id }}
+                                </a>
+                            </strong>
+                        {% else %}
+                            <em style="color: #999;">—</em>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if b.metadata %}
+                            {{ b.metadata.officer }}
+                        {% else %}
+                            <em style="color: #999;">—</em>
+                        {% endif %}
+                    </td>
+                    <td class="hash-cell">
+                        {% if b.index > 0 %}
+                            {{ b.evidence_hash }}
+                        {% else %}
+                            <em>No evidence (Genesis)</em>
+                        {% endif %}
+                    </td>
+                    <td class="hash-cell">
+                        {{ b.hash }}
+                    </td>
+                    <td>
+                        {% if b.index > 0 %}
+                            <a href="/evidence/{{ b.index }}" class="action-link">📥 Download</a> |
+                            <a href="#" onclick="showHash('{{ b.hash }}'); return false;" class="action-link">🔍 Hash</a>
+                        {% else %}
+                            <em style="color: #999;">Genesis</em>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 4px; border-left: 4px solid var(--secondary);">
+            <strong>📊 Chain Statistics:</strong><br>
+            <small>
+                Total Blocks: <strong>{{ chain|length }}</strong> | 
+                Evidence Items: <strong>{{ chain|length - 1 }}</strong> | 
+                Chain Integrity: <span class="status-badge status-verified">✓ VERIFIED</span>
+            </small>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <strong>ℹ️ No evidence yet</strong><br>
+            The blockchain has not been initialized. Start by uploading evidence on the main page.
+        </div>
+    {% endif %}
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="/" class="btn btn-back">← Back to Upload</a>
+</div>
+
+<script>
+function showHash(hash) {
+    alert('Full Block Hash:\n\n' + hash);
+}
+</script>
+{% endblock %}

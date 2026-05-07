@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Run Simulation - Evidence Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">🎯 Blockchain System Simulation</div>
+    
+    <p style="margin: 20px 0; color: #333; line-height: 1.6;">
+        Run a simulation to populate the blockchain with test evidence. This is useful for:
+    </p>
+    <ul style="margin: 0 0 20px 20px; color: #333; line-height: 1.8;">
+        <li>Testing the system with multiple evidence items</li>
+        <li>Demonstrating blockchain functionality</li>
+        <li>Verifying chain integrity and accessibility</li>
+        <li>Testing role-based access controls</li>
+    </ul>
+
+    <form method="post" action="/simulation/run">
+        <div class="form-group">
+            <label for="sim_type">Simulation Type</label>
+            <select id="sim_type" name="sim_type" style="width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 4px;">
+                <option value="basic">Basic Simulation (5 test items)</option>
+                <option value="extended">Extended Simulation (15 test items)</option>
+            </select>
+            <small style="color: #666; margin-top: 8px; display: block;">
+                Select the scope of the simulation. Extended simulation takes longer but generates more test data.
+            </small>
+        </div>
+
+        <div style="background: #e7f3ff; border-left: 4px solid #0039a6; padding: 15px; border-radius: 4px; margin: 20px 0;">
+            <strong style="color: #004085;">⚠️ Note:</strong>
+            <p style="margin: 8px 0 0 0; color: #004085; font-size: 14px;">
+                This simulation creates test evidence for demonstration purposes. All officers and case IDs are randomly assigned from a predefined list. Files will be added to the blockchain and activity logs.
+            </p>
+        </div>
+
+        <input type="submit" value="🚀 Start Simulation" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 16px;">
+    </form>
+</div>
+
+<div style="margin-top: 20px; display: flex; gap: 10px;">
+    <a href="/dashboard" class="btn btn-back">← Back to Dashboard</a>
+    <a href="/admin" class="btn btn-success">👨‍💼 Admin Panel</a>
+</div>
+{% endblock %}

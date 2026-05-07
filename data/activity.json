@@ -1,0 +1,653 @@
+[
+  {
+    "timestamp": "2026-02-16T15:43:32.739613",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:14.867520",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-001-THEFT"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:14.952719",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-005-ARSON"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:15.036188",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-003-BURGLARY"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:15.121868",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-005-ARSON"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:15.208576",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-003-BURGLARY"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:15.219659",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_RUN",
+    "details": "Ran basic simulation with 5 test items"
+  },
+  {
+    "timestamp": "2026-02-16T15:44:21.282999",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T15:45:35.725796",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T16:17:44.618176",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T16:22:24.850013",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T16:22:30.424946",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T16:22:36.280845",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "DEMO_3",
+    "details": "Ran Demo 3 - Blockchain Verification"
+  },
+  {
+    "timestamp": "2026-02-16T16:28:42.837045",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T16:28:56.313141",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T16:29:03.217805",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T16:29:04.608646",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T16:30:00.339427",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "DOWNLOAD_EVIDENCE",
+    "details": "Downloaded block 1 - Case: CASE-2024-001"
+  },
+  {
+    "timestamp": "2026-02-16T16:30:21.498918",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T16:30:31.684716",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Ran Demo 4 - Real Evidence Files"
+  },
+  {
+    "timestamp": "2026-02-16T16:35:25.030877",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T16:35:46.827294",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGOUT",
+    "details": "User logged out"
+  },
+  {
+    "timestamp": "2026-02-16T16:35:56.626640",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T16:36:08.929543",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T16:36:17.770311",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_1",
+    "details": "Ran Demo 1 - Text File Tampering"
+  },
+  {
+    "timestamp": "2026-02-16T16:36:48.761725",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_2",
+    "details": "Ran Demo 2 - Binary File Tampering"
+  },
+  {
+    "timestamp": "2026-02-16T16:37:13.975514",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_3",
+    "details": "Ran Demo 3 - Blockchain Verification"
+  },
+  {
+    "timestamp": "2026-02-16T16:38:28.761525",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Ran Demo 4 - Real Evidence Files"
+  },
+  {
+    "timestamp": "2026-02-16T16:38:47.014005",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Ran Demo 4 - Real Evidence Files"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:00.344834",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:05.433099",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:14.544329",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:44.174639",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:48.503381",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:49.508764",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T17:15:53.845044",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_CASE",
+    "details": "Viewed case: CASE-123"
+  },
+  {
+    "timestamp": "2026-02-16T17:21:14.906510",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T17:21:16.331566",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T17:21:17.517375",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T17:21:23.746990",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png"
+  },
+  {
+    "timestamp": "2026-02-16T17:21:37.722474",
+    "user": "forensic1",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:03.958787",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:20.362689",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:42.350668",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-001-THEFT"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:42.396982",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-001-THEFT"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:42.449550",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-001-THEFT"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:42.496378",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-003-BURGLARY"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:42.545772",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_UPLOAD",
+    "details": "Simulation: Added evidence for CASE-2026-003-BURGLARY"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:42.552850",
+    "user": "admin",
+    "role": "admin",
+    "action": "SIMULATION_RUN",
+    "details": "Ran basic simulation with 5 test items"
+  },
+  {
+    "timestamp": "2026-02-16T17:22:53.655705",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T17:23:07.792916",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T17:23:21.836512",
+    "user": "admin",
+    "role": "admin",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T17:23:31.821731",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png"
+  },
+  {
+    "timestamp": "2026-02-16T17:23:47.678994",
+    "user": "admin",
+    "role": "admin",
+    "action": "EDIT_EVIDENCE",
+    "details": "Modified evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png. Hash changed from 01c5d3ed39b401b3... to bdc3f7ec31e37fee..."
+  },
+  {
+    "timestamp": "2026-02-16T17:24:24.593476",
+    "user": "admin",
+    "role": "admin",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T17:24:29.271786",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 33f020e0d59a4a62414fba85d1380a2ebddff6a9deea0366671212e53cd274b4_sim_evidence_4_1771262562.507258.txt"
+  },
+  {
+    "timestamp": "2026-02-16T17:24:51.658288",
+    "user": "admin",
+    "role": "admin",
+    "action": "EDIT_EVIDENCE",
+    "details": "Modified evidence file: 33f020e0d59a4a62414fba85d1380a2ebddff6a9deea0366671212e53cd274b4_sim_evidence_4_1771262562.507258.txt. Hash changed from 33f020e0d59a4a62... to 015ba9e15793c640..."
+  },
+  {
+    "timestamp": "2026-02-16T17:25:06.108249",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_2",
+    "details": "Ran Demo 2 - Binary File Tampering"
+  },
+  {
+    "timestamp": "2026-02-16T17:25:15.767413",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_1",
+    "details": "Ran Demo 1 - Text File Tampering"
+  },
+  {
+    "timestamp": "2026-02-16T17:31:49.165949",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T17:31:59.386176",
+    "user": "admin",
+    "role": "admin",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T17:32:09.298912",
+    "user": "admin",
+    "role": "admin",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-16T17:32:13.794064",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-16T17:32:16.520617",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-16T17:40:48.282630",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-16T17:40:53.896070",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-17T04:32:02.748750",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-17T04:32:08.378754",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-17T04:32:36.983192",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CASE",
+    "details": "Viewed case: CASE-2024-001"
+  },
+  {
+    "timestamp": "2026-02-17T04:32:49.350964",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-17T04:32:58.412234",
+    "user": "admin",
+    "role": "admin",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-17T04:33:17.140542",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-17T04:33:20.643041",
+    "user": "admin",
+    "role": "admin",
+    "action": "DOWNLOAD_EVIDENCE",
+    "details": "Downloaded block 1 - Case: CASE-2024-001"
+  },
+  {
+    "timestamp": "2026-02-17T04:36:37.064346",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-17T04:36:42.168629",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-17T04:36:46.335639",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "VIEW_CASE",
+    "details": "Viewed case: CASE-2026-003-BURGLARY"
+  },
+  {
+    "timestamp": "2026-02-17T04:36:59.610747",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "VIEW_CASE",
+    "details": "Viewed case: CASE-2026-003-BURGLARY"
+  },
+  {
+    "timestamp": "2026-02-17T04:37:57.221834",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-17T04:37:58.892702",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-17T04:38:01.035525",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "VIEW_CHAIN",
+    "details": "Viewed blockchain"
+  },
+  {
+    "timestamp": "2026-02-17T04:38:01.961670",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-17T04:38:10.421906",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 6468c777cf854145e15b71822e334416e821c2946d03362c6d7125c2e91a9650_sim_evidence_2_1771262562.404979.txt"
+  },
+  {
+    "timestamp": "2026-02-17T04:39:47.270651",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "EDIT_EVIDENCE",
+    "details": "Modified evidence file: 6468c777cf854145e15b71822e334416e821c2946d03362c6d7125c2e91a9650_sim_evidence_2_1771262562.404979.txt. Hash changed from 6468c777cf854145... to 323c708c23b96efe..."
+  },
+  {
+    "timestamp": "2026-02-17T04:41:22.924071",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png"
+  },
+  {
+    "timestamp": "2026-02-17T04:42:07.673468",
+    "user": "forensic2",
+    "role": "forensic_staff",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 9319ea9ed415039ad08eff42972b32ffa426c9a699e6663b7395e6f37f10c067_test_evidence.txt"
+  },
+  {
+    "timestamp": "2026-02-17T08:58:10.186839",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "User logged in"
+  },
+  {
+    "timestamp": "2026-02-17T08:59:01.508046",
+    "user": "admin",
+    "role": "admin",
+    "action": "VIEW_ACTIVITY",
+    "details": "Viewed activity log"
+  },
+  {
+    "timestamp": "2026-02-17T08:59:23.405302",
+    "user": "admin",
+    "role": "admin",
+    "action": "ACCESSED_DEMO",
+    "details": "Accessed demo tampering menu"
+  },
+  {
+    "timestamp": "2026-02-17T08:59:31.875336",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_1",
+    "details": "Ran Demo 1 - Text File Tampering"
+  },
+  {
+    "timestamp": "2026-02-17T09:00:24.819748",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_3",
+    "details": "Ran Demo 3 - Blockchain Verification"
+  },
+  {
+    "timestamp": "2026-02-17T09:01:47.821853",
+    "user": "admin",
+    "role": "admin",
+    "action": "DEMO_4",
+    "details": "Analyzed evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png"
+  },
+  {
+    "timestamp": "2026-02-17T09:02:02.557903",
+    "user": "admin",
+    "role": "admin",
+    "action": "EDIT_EVIDENCE",
+    "details": "Modified evidence file: 01c5d3ed39b401b3fbe01eb58a4363961d8cf2c761b31801c2196254ebffb328_Screenshot (54).png. Hash changed from bdc3f7ec31e37fee... to 7e68618f5f4cb955..."
+  },
+  {
+    "timestamp": "2026-02-17T09:02:31.985815",
+    "user": "admin",
+    "role": "admin",
+    "action": "LOGOUT",
+    "details": "User logged out"
+  }
+]

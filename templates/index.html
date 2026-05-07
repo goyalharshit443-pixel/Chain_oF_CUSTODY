@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Evidence - Evidence Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">📋 Evidence Intake Form</div>
+    
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="case">📁 Case ID</label>
+            <input type="text" id="case" name="case" required placeholder="e.g., CASE-2026-00123" 
+                   autocomplete="off">
+            <small style="color: #666; margin-top: 5px; display: block;">Unique identifier for this case</small>
+        </div>
+
+        <div class="form-group">
+            <label for="officer">👮 Investigating Officer</label>
+            <input type="text" id="officer" name="officer" required placeholder="Officer Name / Badge #" 
+                   autocomplete="off">
+            <small style="color: #666; margin-top: 5px; display: block;">Name or badge number of submitting officer</small>
+        </div>
+
+        <div class="form-group">
+            <label for="desc">📝 Evidence Description</label>
+            <textarea id="desc" name="desc" placeholder="Detailed description of evidence, chain of custody notes, or other relevant information..." 
+                      autocomplete="off"></textarea>
+            <small style="color: #666; margin-top: 5px; display: block;">Optional. Include evidence type, location found, condition, etc.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="file">📎 Select File</label>
+            <input type="file" id="file" name="file" required>
+            <small style="color: #666; margin-top: 5px; display: block;">Supported formats: images, documents, videos, etc.</small>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <input type="submit" value="🔐 Submit Evidence" class="btn btn-primary">
+            <small style="display: block; margin-top: 15px; color: #666;">
+                ✓ File will be cryptographically hashed and immutably recorded in the blockchain
+            </small>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-header">ℹ️ About This System</div>
+    <p style="line-height: 1.6; color: #333; margin-bottom: 15px;">
+        This Evidence Management System uses blockchain technology to ensure the integrity and 
+        immutability of digital evidence. Every submitted file is:
+    </p>
+    <ul style="margin-left: 20px; color: #333; line-height: 1.8;">
+        <li><strong>Hashed:</strong> Each file receives a unique cryptographic fingerprint</li>
+        <li><strong>Timestamped:</strong> Exact date and time of submission is recorded</li>
+        <li><strong>Verified:</strong> Linked to previous evidence blocks to ensure chain of custody</li>
+        <li><strong>Immutable:</strong> Cannot be altered or tampered with</li>
+        <li><strong>Audited:</strong> All access and modifications are logged</li>
+    </ul>
+    <p style="margin-top: 15px; color: #333;">
+        <a href="/chain" class="action-link">→ View the complete blockchain</a>
+    </p>
+</div>
+{% endblock %}

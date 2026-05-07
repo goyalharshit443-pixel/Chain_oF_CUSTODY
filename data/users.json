@@ -1,0 +1,37 @@
+{
+  "admin": {
+    "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "admin",
+    "name": "Administrator",
+    "email": "admin@evidence-blockchain.local",
+    "created_at": "2026-05-07T17:20:10.481496"
+  },
+  "forensic1": {
+    "password_hash": "f077ab441dbebe2acfe63f2d6318dbe4162837a3fe74a626ec97c195b2bee160",
+    "role": "forensic_staff",
+    "name": "Dr. Sarah Chen",
+    "email": "sarah.chen@forensics.local",
+    "created_at": "2026-05-07T17:20:10.481542"
+  },
+  "forensic2": {
+    "password_hash": "f077ab441dbebe2acfe63f2d6318dbe4162837a3fe74a626ec97c195b2bee160",
+    "role": "forensic_staff",
+    "name": "Dr. James Torres",
+    "email": "james.torres@forensics.local",
+    "created_at": "2026-05-07T17:20:10.481551"
+  },
+  "lawyer1": {
+    "password_hash": "ac3226b60081e5f9f9f1f784838aca038eb7c2f7411cb90702b6c2bfe07a45a9",
+    "role": "lawyer",
+    "name": "Attorney Michael Blake",
+    "email": "michael.blake@law.local",
+    "created_at": "2026-05-07T17:20:10.481557"
+  },
+  "lawyer2": {
+    "password_hash": "ac3226b60081e5f9f9f1f784838aca038eb7c2f7411cb90702b6c2bfe07a45a9",
+    "role": "lawyer",
+    "name": "Attorney Lisa Wong",
+    "email": "lisa.wong@law.local",
+    "created_at": "2026-05-07T17:20:10.481563"
+  }
+}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Case View - Evidence Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">📁 Case Details: {{ case_id }}</div>
+    
+    {% if blocks %}
+        <h3 style="color: #001f5c; margin: 20px 0 15px 0;">Evidence Blocks in Chain</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Block #</th>
+                    <th>Timestamp</th>
+                    <th>Officer</th>
+                    <th>Description</th>
+                    <th>Evidence Hash</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for block in blocks %}
+                <tr>
+                    <td style="font-weight: bold;">{{ block.index }}</td>
+                    <td>{{ block.timestamp[:19] }}</td>
+                    <td>{{ block.metadata.officer if block.metadata else '-' }}</td>
+                    <td>{{ block.metadata.description if block.metadata else '-' }}</td>
+                    <td class="hash-cell">
+                        {{ block.evidence_hash }}
+                    </td>
+                    <td>
+                        <a href="/evidence/{{ block.index }}" class="action-link">📥 Download</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info">
+            No evidence found for case <strong>{{ case_id }}</strong>
+        </div>
+    {% endif %}
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-header">📜 Case Activity Timeline</div>
+    
+    {% if activity %}
+        <div style="position: relative; padding: 20px 0;">
+            {% for log in activity %}
+            <div style="padding: 15px; border-left: 3px solid #0039a6; margin-bottom: 15px; background: #f9f9f9; border-radius: 0 4px 4px 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <strong style="color: #001f5c;">{{ log.action }}</strong>
+                    <span style="font-size: 12px; color: #999;">{{ log.timestamp[:19] }}</span>
+                </div>
+                <p style="margin: 8px 0 0 0; color: #666; font-size: 13px;">
+                    <strong>User:</strong> {{ log.user }} | <strong>Role:</strong> {{ log.role }}
+                </p>
+                <p style="margin: 8px 0 0 0; color: #555; font-size: 13px;">
+                    {{ log.details }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="color: #999; text-align: center; padding: 20px;">No activity for this case</p>
+    {% endif %}
+</div>
+
+<div style="margin-top: 20px; display: flex; gap: 10px;">
+    <a href="/chain" class="btn btn-back">← Back to Chain</a>
+    <a href="/activity" class="btn btn-primary">📋 View All Activity</a>
+</div>
+{% endblock %}

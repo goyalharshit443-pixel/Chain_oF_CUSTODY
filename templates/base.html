@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Evidence Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/dashboard" class="logo">
+                <div class="badge">🔒</div>
+                <div>
+                    <div class="logo-text">EVIDENCE CHAIN</div>
+                    <div class="department">BLOCKCHAIN VERIFICATION SYSTEM</div>
+                </div>
+            </a>
+            <nav>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/">Upload</a>
+                <a href="/chain">Chain</a>
+                <a href="/activity">Activity</a>
+                <a href="/demo" style="color: #ff9800; font-weight: bold;">🔬 Demo</a>
+                {% if session.get('role') == 'admin' %}
+                <a href="/admin">Admin</a>
+                <a href="/simulation">Simulation</a>
+                {% endif %}
+                <a href="/logout" style="color: #ff6b6b;">Logout ({{ session.get('name') if session else 'User' }})</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        {% if message %}
+            <div class="alert alert-{% if 'error' in message %}danger{% elif 'success' in message %}success{% else %}info{% endif %}">
+                {{ message }}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <div>🛡️ SECURE EVIDENCE MANAGEMENT SYSTEM 🛡️</div>
+        <div>Authenticated as: <strong>{{ session.get('name') if session else 'User' }}</strong> ({{ session.get('role') if session else 'guest' }})</div>
+        <div style="margin-top: 10px; font-size: 10px;">© 2026 Digital Evidence Division</div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Core Web Framework
+Flask>=2.3.0
+Werkzeug>=2.3.0
+python-dotenv>=1.0.0
+
+# Database (Optional - for production)
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.0  # PostgreSQL adapter
+PyMySQL>=1.1.0  # MySQL adapter
+
+# Cloud Storage Backends (Optional)
+boto3>=1.26.0  # AWS S3
+azure-storage-blob>=12.14.0  # Azure Blob Storage
+
+# Security
+Flask-Talisman>=1.1.0  # Security headers
+cryptography>=40.0.0  # Encryption utilities
+
+# Logging and Monitoring
+python-json-logger>=2.0.0  # Structured logging
+
+# Production Server
+gunicorn>=20.1.0  # WSGI application server
+
+# Development
+pytest>=7.0.0
+pytest-cov>=4.0.0

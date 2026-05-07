@@ -1,0 +1,855 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hacker-container">
+    <h1 class="hacker-title">
+        <span class="glitch" data-text="🔐 EVIDENCE FORENSICS LAB">🔐 EVIDENCE FORENSICS LAB</span>
+    </h1>
+    <p class="hacker-subtitle">> Interactive hash tampering demonstrations & blockchain integrity verification</p>
+    
+    <div class="demo-pipeline">
+        <!-- Demo 1: Text File Tampering -->
+        <div class="demo-block">
+            <div class="demo-header">
+                <span class="demo-number">[DEMO_01]</span>
+                <span class="demo-title">TEXT_FILE_TAMPERING</span>
+                <span class="demo-status">$ RUN</span>
+            </div>
+            <p class="demo-description">> Observe how text modifications trigger complete hash changes</p>
+            <button class="hacker-btn" onclick="runDemo(1)">▶ EXECUTE_DEMO_01</button>
+            <div id="demo1-result" class="demo-result"></div>
+        </div>
+        
+        <!-- Demo 2: Binary File Tampering -->
+        <div class="demo-block">
+            <div class="demo-header">
+                <span class="demo-number">[DEMO_02]</span>
+                <span class="demo-title">BINARY_FILE_TAMPERING</span>
+                <span class="demo-status">$ RUN</span>
+            </div>
+            <p class="demo-description">> Single byte modification = complete hash compromise</p>
+            <button class="hacker-btn" onclick="runDemo(2)">▶ EXECUTE_DEMO_02</button>
+            <div id="demo2-result" class="demo-result"></div>
+        </div>
+        
+        <!-- Demo 3: Blockchain Tampering -->
+        <div class="demo-block">
+            <div class="demo-header">
+                <span class="demo-number">[DEMO_03]</span>
+                <span class="demo-title">BLOCKCHAIN_INTEGRITY_CHECK</span>
+                <span class="demo-status">$ RUN</span>
+            </div>
+            <p class="demo-description">> Tampering breaks blockchain chain - impossible to hide modifications</p>
+            <button class="hacker-btn" onclick="runDemo(3)">▶ EXECUTE_DEMO_03</button>
+            <div id="demo3-result" class="demo-result"></div>
+        </div>
+        
+        <!-- Demo 4: Real Evidence -->
+        <div class="demo-block">
+            <div class="demo-header">
+                <span class="demo-number">[DEMO_04]</span>
+                <span class="demo-title">REAL_EVIDENCE_ANALYSIS</span>
+                <span class="demo-status">$ RUN</span>
+            </div>
+            <p class="demo-description">> Scan and analyze actual evidence files from system</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 15px;">
+                <select id="evidence-file-select" class="hacker-btn" style="flex: 1; min-width: 250px; padding: 10px; background: rgba(0, 255, 65, 0.1); border: 2px solid #00ff41; color: #00ff41; cursor: pointer; font-family: 'Courier New', monospace;">
+                    <option value="">-- SELECT_EVIDENCE_FILE --</option>
+                </select>
+                <button class="hacker-btn" onclick="runDemo(4)" style="min-width: 150px;">▶ EXECUTE_DEMO_04</button>
+            </div>
+            <div id="demo4-file-status" style="color: #ffff00; margin-bottom: 10px; display: none;"></div>
+            <div id="demo4-result" class="demo-result"></div>
+        </div>
+    </div>
+    
+    <div class="key-concepts">
+        <h2 class="concepts-title">> CRYPTOGRAPHIC_FUNDAMENTALS</h2>
+        <ul>
+            <li><code>avalanche_effect:</code> <span class="highlight">Tiny input change → Completely different hash</span></li>
+            <li><code>one_way_function:</code> <span class="highlight">Impossible to reverse hash to original</span></li>
+            <li><code>chain_integrity:</code> <span class="highlight">Each block linked via hash reference</span></li>
+            <li><code>tampering_detection:</code> <span class="highlight">Any modification = Instant hash mismatch</span></li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    :root {
+        --hacker-dark: #0a0e27;
+        --hacker-darker: #050a15;
+        --hacker-neon-green: #00ff41;
+        --hacker-neon-cyan: #00ffff;
+        --hacker-neon-red: #ff0055;
+        --hacker-neon-yellow: #ffff00;
+        --hacker-accent: #00ff41;
+        --glow-intensity: 0.3;
+    }
+    
+    body, .hacker-container {
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        background-attachment: fixed;
+        color: var(--hacker-neon-green);
+        font-family: 'Courier New', 'Lucida Console', monospace;
+    }
+    
+    .hacker-container {
+        min-height: 100vh;
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    }
+    
+    /* Title with glitch effect */
+    .hacker-title {
+        text-align: center;
+        font-size: 36px;
+        font-weight: bold;
+        margin: 0 0 10px 0;
+        text-shadow: 
+            0 0 10px rgba(0, 255, 65, 0.8),
+            0 0 20px rgba(0, 255, 65, 0.6),
+            0 0 30px rgba(0, 255, 65, 0.4);
+        color: var(--hacker-neon-green);
+        letter-spacing: 3px;
+        animation: glitch 2s infinite;
+    }
+    
+    @keyframes glitch {
+        0%, 100% { 
+            text-shadow: 
+                0 0 10px rgba(0, 255, 65, 0.8),
+                0 0 20px rgba(0, 255, 65, 0.6),
+                0 0 30px rgba(0, 255, 65, 0.4);
+        }
+        50% {
+            text-shadow: 
+                0 0 20px rgba(0, 255, 65, 1),
+                0 0 30px rgba(0, 255, 65, 0.8),
+                0 0 40px rgba(0, 255, 65, 0.6);
+        }
+    }
+    
+    .glitch {
+        position: relative;
+    }
+    
+    .hacker-subtitle {
+        text-align: center;
+        font-size: 14px;
+        color: var(--hacker-neon-cyan);
+        margin: 0 0 30px 0;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        animation: typing 3s steps(80) infinite;
+    }
+    
+    @keyframes typing {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    /* Vertical demo pipeline */
+    .demo-pipeline {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin: 40px 0;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Demo block styling */
+    .demo-block {
+        background: linear-gradient(135deg, rgba(10, 14, 39, 0.9), rgba(26, 31, 58, 0.9));
+        border: 2px solid var(--hacker-neon-green);
+        border-radius: 2px;
+        padding: 20px;
+        position: relative;
+        box-shadow: 
+            inset 0 0 20px rgba(0, 255, 65, 0.1),
+            0 0 20px rgba(0, 255, 65, 0.3),
+            0 0 40px rgba(0, 255, 65, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .demo-block:hover {
+        box-shadow: 
+            inset 0 0 30px rgba(0, 255, 65, 0.15),
+            0 0 30px rgba(0, 255, 65, 0.5),
+            0 0 60px rgba(0, 255, 65, 0.2);
+        border-color: var(--hacker-neon-cyan);
+    }
+    
+    .demo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+    
+    .demo-number {
+        color: var(--hacker-neon-cyan);
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+    }
+    
+    .demo-title {
+        color: var(--hacker-neon-green);
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+        flex: 1;
+        text-align: center;
+    }
+    
+    .demo-status {
+        color: var(--hacker-neon-yellow);
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+        animation: pulse 1s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    
+    .demo-description {
+        color: var(--hacker-neon-cyan);
+        font-size: 13px;
+        margin: 10px 0;
+        letter-spacing: 0.5px;
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+    }
+    
+    /* Hacker button */
+    .hacker-btn {
+        background: linear-gradient(135deg, rgba(0, 255, 65, 0.1), rgba(0, 255, 65, 0.05));
+        border: 2px solid var(--hacker-neon-green);
+        color: var(--hacker-neon-green);
+        padding: 12px 20px;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+        margin-top: 10px;
+    }
+    
+    .hacker-btn:hover {
+        background: linear-gradient(135deg, rgba(0, 255, 65, 0.2), rgba(0, 255, 65, 0.1));
+        border-color: var(--hacker-neon-cyan);
+        color: var(--hacker-neon-cyan);
+        box-shadow: 
+            0 0 20px rgba(0, 255, 65, 0.6),
+            0 0 30px rgba(0, 255, 255, 0.4);
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        transform: scale(1.05);
+    }
+    
+    .hacker-btn:active {
+        transform: scale(0.98);
+    }
+    
+    /* Hash box with terminal effect */
+    .hash-box {
+        font-family: 'Courier New', monospace;
+        background: #0a0e27;
+        color: var(--hacker-neon-green);
+        padding: 12px;
+        border-radius: 2px;
+        margin: 10px 0;
+        word-break: break-all;
+        font-size: 13px;
+        font-weight: bold;
+        border: 2px solid var(--hacker-neon-green);
+        box-shadow: 
+            inset 0 0 10px rgba(0, 255, 65, 0.1),
+            0 0 10px rgba(0, 255, 65, 0.4);
+        line-height: 1.6;
+    }
+    
+    /* Comparison sections */
+    .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        margin: 15px 0;
+        background: linear-gradient(to right, transparent 48%, var(--hacker-neon-green) 48%, var(--hacker-neon-green) 52%, transparent 52%);
+        padding: 2px;
+        border-radius: 2px;
+    }
+    
+    .comparison-item {
+        border: 2px solid var(--hacker-neon-cyan);
+        padding: 15px;
+        border-radius: 2px;
+        background: rgba(10, 14, 39, 0.8);
+        box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    
+    .comparison-item h4 {
+        margin-top: 0;
+        color: var(--hacker-neon-green);
+        font-size: 16px;
+        font-weight: bold;
+        border-bottom: 2px solid var(--hacker-neon-cyan);
+        padding-bottom: 8px;
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    }
+    
+    .match-no {
+        color: var(--hacker-neon-red);
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(255, 0, 85, 0.6);
+    }
+    
+    .match-yes {
+        color: var(--hacker-neon-green);
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+    }
+    
+    /* Demo result */
+    .demo-result {
+        margin-top: 15px;
+        padding: 15px;
+        background: rgba(10, 14, 39, 0.8);
+        border-radius: 2px;
+        border-left: 4px solid var(--hacker-neon-green);
+        display: none;
+        box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.1);
+    }
+    
+    .demo-result.active {
+        display: block;
+        animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .demo-result.loading {
+        background: rgba(10, 14, 39, 0.9);
+        color: var(--hacker-neon-yellow);
+        border-left-color: var(--hacker-neon-yellow);
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+    }
+    
+    .demo-result.error {
+        border-left-color: var(--hacker-neon-red);
+        color: var(--hacker-neon-red);
+        background: rgba(10, 14, 39, 0.9);
+        text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+    }
+    
+    /* Key concepts */
+    .key-concepts {
+        margin-top: 50px;
+        padding: 25px;
+        background: linear-gradient(135deg, rgba(10, 14, 39, 0.9), rgba(26, 31, 58, 0.9));
+        border-radius: 2px;
+        border: 2px solid var(--hacker-neon-cyan);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 
+            inset 0 0 20px rgba(0, 255, 255, 0.1),
+            0 0 20px rgba(0, 255, 255, 0.3);
+    }
+    
+    .concepts-title {
+        color: var(--hacker-neon-cyan);
+        font-weight: bold;
+        margin-top: 0;
+        border-bottom: 2px solid var(--hacker-neon-green);
+        padding-bottom: 10px;
+        text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+        letter-spacing: 2px;
+    }
+    
+    .key-concepts ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .key-concepts li {
+        padding: 12px 15px;
+        border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+        background: rgba(0, 255, 65, 0.05);
+        margin-bottom: 8px;
+        border-radius: 2px;
+        font-weight: 500;
+        border-left: 3px solid var(--hacker-neon-green);
+        box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.1);
+    }
+    
+    .key-concepts li:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+    
+    .key-concepts code {
+        color: var(--hacker-neon-cyan);
+        background: rgba(0, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 2px;
+        text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+    }
+    
+    .highlight {
+        color: var(--hacker-neon-green);
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hacker-title {
+            font-size: 24px;
+        }
+        
+        .comparison {
+            grid-template-columns: 1fr;
+            gap: 15px;
+            background: none;
+            padding: 0;
+        }
+        
+        .demo-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+        
+        .demo-status {
+            align-self: flex-end;
+        }
+    }
+</style>
+
+<script>
+    // Initialize demo 4 on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadEvidenceFiles();
+    });
+
+    function loadEvidenceFiles() {
+        fetch('/demo/api/evidence-files')
+            .then(response => response.json())
+            .then(data => {
+                const select = document.getElementById('evidence-file-select');
+                if (data.files && data.files.length > 0) {
+                    data.files.forEach(file => {
+                        const option = document.createElement('option');
+                        option.value = file.name;
+                        option.textContent = `📄 ${file.name} (${file.size} bytes)`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    const option = document.createElement('option');
+                    option.value = '';
+                    option.textContent = '-- NO_EVIDENCE_FILES_AVAILABLE --';
+                    select.appendChild(option);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading evidence files:', error);
+                const select = document.getElementById('evidence-file-select');
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = '-- ERROR_LOADING_FILES --';
+                select.appendChild(option);
+            });
+    }
+
+    function runDemo(demoNum) {
+        const resultDiv = document.getElementById(`demo${demoNum}-result`);
+        resultDiv.classList.add('active', 'loading');
+        resultDiv.innerHTML = '<p>Loading demonstration...</p>';
+        
+        // Handle Demo 4 with file selection
+        if (demoNum === 4) {
+            const selectedFile = document.getElementById('evidence-file-select').value;
+            const fileStatusDiv = document.getElementById('demo4-file-status');
+            
+            if (!selectedFile) {
+                resultDiv.classList.remove('loading');
+                resultDiv.classList.add('error');
+                fileStatusDiv.textContent = '⚠️ Please select an evidence file first';
+                fileStatusDiv.style.display = 'block';
+                resultDiv.innerHTML = '<p style="color: #ff0055;"><strong>❌ NO_FILE_SELECTED</strong> Please select an evidence file from the dropdown menu.</p>';
+                return;
+            }
+            
+            fileStatusDiv.textContent = `📄 Selected File: ${selectedFile}`;
+            fileStatusDiv.style.display = 'block';
+            
+            fetch(`/demo/api/demo4?file=${encodeURIComponent(selectedFile)}`)
+                .then(response => response.json())
+                .then(data => {
+                    resultDiv.classList.remove('loading');
+                    resultDiv.innerHTML = formatDemoResult(demoNum, data);
+                })
+                .catch(error => {
+                    resultDiv.classList.add('error');
+                    resultDiv.classList.remove('loading');
+                    resultDiv.innerHTML = `<p><strong>Error:</strong> ${error.message}</p>`;
+                });
+        } else {
+            fetch(`/demo/api/demo${demoNum}`)
+                .then(response => response.json())
+                .then(data => {
+                    resultDiv.classList.remove('loading');
+                    resultDiv.innerHTML = formatDemoResult(demoNum, data);
+                })
+                .catch(error => {
+                    resultDiv.classList.add('error');
+                    resultDiv.classList.remove('loading');
+                    resultDiv.innerHTML = `<p><strong>Error:</strong> ${error.message}</p>`;
+                });
+        }
+    }
+    
+    function formatDemoResult(demoNum, data) {
+        let html = `<h4 style="color: #00ff41; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6); border-bottom: 1px solid rgba(0, 255, 65, 0.3); padding-bottom: 10px;">> ${data.demo_name}</h4>`;
+        
+        if (demoNum === 1) {
+            // Text file tampering
+            html += `
+                <div class="comparison">
+                    <div class="comparison-item">
+                        <h4>🔵 [ORIGINAL_FILE]</h4>
+                        <p style="color: #00ffff;"><strong>📝 Content:</strong></p>
+                        <div class="hash-box">${escapeHtml(data.original_content)}</div>
+                        <p style="color: #00ffff;"><strong>🔐 SHA-256 Hash:</strong></p>
+                        <div class="hash-box">${data.original_hash}</div>
+                        <p style="color: #00ffff;"><strong>💾 File Size:</strong> <span style="color: #00ff41;">${data.original_size} bytes</span></p>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>🔴 [TAMPERED_FILE]</h4>
+                        <p style="color: #00ffff;"><strong>📝 Content:</strong></p>
+                        <div class="hash-box">${escapeHtml(data.tampered_content)}</div>
+                        <p style="color: #00ffff;"><strong>🔐 SHA-256 Hash:</strong></p>
+                        <div class="hash-box">${data.tampered_hash}</div>
+                        <p style="color: #00ffff;"><strong>💾 File Size:</strong> <span style="color: #00ff41;">${data.tampered_size} bytes</span></p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(${data.match ? '0, 255, 65' : '255, 0, 85'}, 0.1); border-radius: 2px; border-left: 5px solid ${data.match ? '#00ff41' : '#ff0055'}; color: ${data.match ? '#00ff41' : '#ff0055'}; text-shadow: 0 0 10px ${data.match ? 'rgba(0, 255, 65, 0.5)' : 'rgba(255, 0, 85, 0.5)'};">
+                    <p style="margin: 0;"><strong>[VERIFICATION_RESULT]</strong></p>
+                    <p style="margin: 5px 0 0 0; font-size: 18px;"><span class="${data.match ? 'match-yes' : 'match-no'}">
+                        ${data.match ? '✓ HASHES_MATCH [AUTHENTIC]' : '✗ HASHES_MISMATCH [TAMPERING_DETECTED!]'}
+                    </span></p>
+                </div>
+                <p style="margin-top: 15px; color: #00ffff;"><strong>📋 Changes Made:</strong></p>
+                <ul style="background: rgba(0, 255, 65, 0.05); padding: 15px; border-radius: 2px; border-left: 4px solid #ff0055; color: #00ff41;">
+                    ${data.changes.map(change => `<li style="color: #00ffff;"><strong>${change}</strong></li>`).join('')}
+                </ul>
+            `;
+        } else if (demoNum === 2) {
+            // Binary file tampering
+            html += `
+                <div class="comparison">
+                    <div class="comparison-item">
+                        <h4>🔵 [ORIGINAL_FILE]</h4>
+                        <p style="color: #00ffff;"><strong>📋 Type:</strong> <span style="color: #00ff41;">Binary Image</span></p>
+                        <p style="color: #00ffff;"><strong>💾 Size:</strong> <span style="color: #00ff41;">${data.original_size} bytes</span></p>
+                        <p style="color: #00ffff;"><strong>🔐 SHA-256 Hash:</strong></p>
+                        <div class="hash-box">${data.original_hash}</div>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>🔴 [TAMPERED_FILE]</h4>
+                        <p style="color: #00ffff;"><strong>📋 Type:</strong> <span style="color: #00ff41;">Binary Image</span></p>
+                        <p style="color: #00ffff;"><strong>💾 Size:</strong> <span style="color: #00ff41;">${data.tampered_size} bytes</span> <strong style="color: #ffff00;"> [IDENTICAL!]</strong></p>
+                        <p style="color: #00ffff;"><strong>🔐 SHA-256 Hash:</strong></p>
+                        <div class="hash-box">${data.tampered_hash}</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255, 255, 0, 0.05); border-radius: 2px; border-left: 5px solid #ffff00; color: #ffff00; text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);">
+                    <p style="margin: 0;"><strong>⚠️ [TAMPERING_ANALYSIS]</strong></p>
+                    <p style="margin: 5px 0 0 0;"><strong>${data.bytes_changed} byte changed</strong> (but file size remains identical!)</p>
+                    <ul style="margin: 10px 0; padding-left: 20px; color: #00ffff;">
+                        <li><strong>Byte #100 Original:</strong> <span style="color: #00ff41;">${data.byte_100_original}</span></li>
+                        <li><strong>Byte #100 Tampered:</strong> <span style="color: #ff0055;">${data.byte_100_tampered}</span></li>
+                    </ul>
+                </div>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(0, 255, 255, 0.05); border-radius: 2px; border-left: 5px solid #00ffff; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);">
+                    <p style="margin: 0;"><strong>💡 [KEY_INSIGHT]</strong></p>
+                    <p style="margin: 5px 0 0 0; color: #00ff41;"><strong>${data.insight}</strong></p>
+                </div>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(${data.match ? '0, 255, 65' : '255, 0, 85'}, 0.1); border-radius: 2px; border-left: 5px solid ${data.match ? '#00ff41' : '#ff0055'}; color: ${data.match ? '#00ff41' : '#ff0055'}; text-shadow: 0 0 10px ${data.match ? 'rgba(0, 255, 65, 0.5)' : 'rgba(255, 0, 85, 0.5)'};">
+                    <p style="margin: 0;"><strong>[VERIFICATION_RESULT]</strong></p>
+                    <p style="margin: 5px 0 0 0; font-size: 18px;"><span class="${data.match ? 'match-yes' : 'match-no'}">
+                        ${data.match ? '✓ HASHES_MATCH' : '✗ HASHES_MISMATCH [TAMPERING_DETECTED!]'}
+                    </span></p>
+                </div>
+            `;
+        } else if (demoNum === 3) {
+            // Blockchain verification
+            html += `
+                <h4 style="color: #00ffff; border-bottom: 2px solid #00ffff; padding-bottom: 10px; margin-bottom: 15px; text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);">🔗 [BLOCKCHAIN_CHAIN_ANALYSIS]</h4>
+                ${data.blocks.map(block => `
+                    <div style="margin: 10px 0; padding: 15px; background: linear-gradient(90deg, rgba(0, 14, 39, 0.8), rgba(26, 31, 58, 0.8)); border-left: 4px solid #00ffff; border-radius: 2px; border: 2px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);">
+                        <strong style="font-size: 16px; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);">📦 Block ${block.index}</strong><br/>
+                        <strong style="color: #00ffff;">Data:</strong> <span style="background: rgba(255, 255, 0, 0.2); padding: 2px 6px; border-radius: 2px; font-family: monospace; color: #ffff00; border: 1px solid #ffff00;">${escapeHtml(block.data)}</span><br/>
+                        ${block.prev_hash ? `<strong style="color: #00ffff;">Previous Hash:</strong><br/><div class="hash-box">${block.prev_hash}</div>` : ''}
+                        <strong style="color: #00ffff;">Block Hash:</strong><br/>
+                        <div class="hash-box">${block.hash}</div>
+                    </div>
+                `).join('')}
+                
+                <h4 style="color: #ff0055; border-bottom: 2px solid #ff0055; padding-bottom: 10px; margin: 20px 0 15px 0; text-shadow: 0 0 10px rgba(255, 0, 85, 0.6);">🚨 [TAMPERING_ATTEMPT_INITIATED]</h4>
+                <div style="padding: 15px; background: rgba(255, 0, 85, 0.1); border-left: 4px solid #ff0055; border-radius: 2px; border: 2px solid #ff0055; box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);">
+                    <p style="margin: 0; color: #ff0055;"><strong>Block 1 Data Modified:</strong> <span style="background: rgba(255, 255, 0, 0.2); padding: 2px 6px; border-radius: 2px; font-family: monospace; color: #ffff00; border: 1px solid #ffff00;">\"${escapeHtml(data.tampering.old_data)}\"</span> → <span style="background: rgba(255, 255, 0, 0.2); padding: 2px 6px; border-radius: 2px; font-family: monospace; color: #ffff00; border: 1px solid #ffff00;">\"${escapeHtml(data.tampering.new_data)}\"</span></p>
+                    <p style="margin: 10px 0 0 0; color: #00ffff;"><strong>Old Block Hash:</strong></p>
+                    <div class="hash-box">${data.tampering.old_hash}</div>
+                    <p style="margin: 10px 0 0 0; color: #00ffff;"><strong>New Block Hash:</strong></p>
+                    <div class="hash-box">${data.tampering.new_hash}</div>
+                </div>
+                
+                <h4 style="color: #00ff41; border-bottom: 2px solid #00ff41; padding-bottom: 10px; margin: 20px 0 15px 0; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);">🔍 [INTEGRITY_VERIFICATION_CHECK]</h4>
+                <div style="padding: 15px; background: rgba(0, 255, 65, 0.05); border-left: 4px solid #00ff41; border-radius: 2px; border: 2px solid #00ff41; box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);">
+                    <p style="margin: 0; color: #00ffff;"><strong>Does Block 2's reference match Block 1's modified hash?</strong></p>
+                    <ul style="margin: 10px 0; padding-left: 20px; color: #00ffff;">
+                        <li><strong>Block 2 points to:</strong><br/><div class="hash-box" style="margin: 5px 0;">${data.verification.block_2_prev_hash}</div></li>
+                        <li style="margin-top: 10px;"><strong>Block 1 new hash:</strong><br/><div class="hash-box" style="margin: 5px 0;">${data.verification.block_1_new_hash}</div></li>
+                        <li style="margin-top: 10px;"><strong>Chain Status:</strong> <span class="${data.verification.match ? 'match-no' : 'match-yes'}" style="font-size: 16px;">
+                            ${data.verification.match ? '⚠️ LINK_BROKEN' : '✓ TAMPERING_DETECTED'}
+                        </span></li>
+                    </ul>
+                </div>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(${data.verification.match ? '255, 0, 85' : '0, 255, 65'}, 0.1); border-left: 5px solid ${data.verification.match ? '#ff0055' : '#00ff41'}; border-radius: 2px; color: ${data.verification.match ? '#ff0055' : '#00ff41'}; text-shadow: 0 0 10px ${data.verification.match ? 'rgba(255, 0, 85, 0.5)' : 'rgba(0, 255, 65, 0.5)'};">
+                    <p style="margin: 0;"><strong style="font-size: 16px;">⚖️ [FORENSIC_VERDICT]</strong></p>
+                    <p style="margin: 5px 0 0 0; font-size: 16px; font-weight: bold;"><strong>${data.verification.result}</strong></p>
+                    <p style="margin: 10px 0 0 0; font-size: 13px; color: #00ffff;"><strong>Analysis:</strong> Attacker attempted block modification. To evade detection, Block 2 would also need tampering, which breaks Block 3's reference, creating an undeniable forensic trail!</p>
+                </div>
+            `;
+        } else if (demoNum === 4) {
+            // Real evidence file analysis
+            if (data.status === 'error') {
+                html += `<p style="color: #ff0055; text-shadow: 0 0 10px rgba(255, 0, 85, 0.6);"><strong>❌ [ERROR_DETECTED]</strong> ${data.message}</p>`;
+            } else if (data.status === 'warning') {
+                html += `<p style="color: #ffff00; text-shadow: 0 0 10px rgba(255, 255, 0, 0.6);"><strong>⚠️ [SYSTEM_WARNING]</strong> ${data.message}</p>`;
+            } else if (data.file) {
+                // Display detailed analysis of selected file with edit capability
+                const file = data.file;
+                const uniqueId = 'edit-' + Math.random().toString(36).substr(2, 9);
+                html += `
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #00ff41; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6); border-bottom: 2px solid #00ff41; padding-bottom: 10px;">📄 [FILE_METADATA_ANALYSIS]</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div style="padding: 15px; background: rgba(0, 255, 65, 0.05); border: 2px solid #00ff41; border-radius: 2px;">
+                                <p style="margin: 5px 0; color: #00ffff;"><strong>📝 File Name:</strong></p>
+                                <p style="margin: 5px 0; color: #00ff41; word-break: break-all; font-family: 'Courier New', monospace;">${escapeHtml(file.name)}</p>
+                            </div>
+                            <div style="padding: 15px; background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; border-radius: 2px;">
+                                <p style="margin: 5px 0; color: #00ffff;"><strong>💾 File Size:</strong></p>
+                                <p style="margin: 5px 0; color: #00ff41; font-weight: bold;">${file.size} bytes</p>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 15px; background: rgba(0, 255, 65, 0.05); border: 2px solid #00ff41; border-radius: 2px; margin-bottom: 15px;">
+                            <p style="margin: 5px 0 10px 0; color: #00ffff;"><strong>🔐 SHA-256 Hash:</strong></p>
+                            <div class="hash-box" style="margin: 0; font-family: 'Courier New', monospace; font-size: 12px; word-break: break-all;">${file.hash}</div>
+                        </div>
+                        
+                        <div style="padding: 15px; background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; border-radius: 2px; margin-bottom: 15px;">
+                            <p style="margin: 5px 0 10px 0; color: #00ffff;"><strong>📋 File Content Preview:</strong></p>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 10px; border-radius: 2px; border-left: 4px solid #00ff41; max-height: 200px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 12px; color: #00ff41; line-height: 1.4;">
+                                <span id="original-content-${uniqueId}">${escapeHtml(file.content).replace(/\n/g, '<br/>')}</span>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 15px; background: rgba(0, 255, 65, 0.1); border: 2px solid #00ff41; border-radius: 2px; margin-bottom: 15px;">
+                            <p style="margin: 0; color: #00ff41; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6); font-size: 16px; font-weight: bold;">✓ [EVIDENCE_FILE_SECURED_IN_BLOCKCHAIN]</p>
+                            <p style="margin: 10px 0 0 0; color: #00ffff; font-size: 12px;">This file has been digitally fingerprinted and can be verified for integrity at any time using the SHA-256 hash above.</p>
+                        </div>
+                        
+                        <!-- EDIT SECTION -->
+                        <h4 style="color: #ffff00; text-shadow: 0 0 10px rgba(255, 255, 0, 0.6); border-bottom: 2px solid #ffff00; padding-bottom: 10px; margin-top: 20px;">✏️ [MODIFY_EVIDENCE_CONTENT]</h4>
+                        <div style="padding: 15px; background: rgba(255, 255, 0, 0.05); border: 2px solid #ffff00; border-radius: 2px; margin-bottom: 15px;">
+                            <p style="margin: 5px 0 10px 0; color: #00ffff;"><strong>📝 Edit Content:</strong></p>
+                            <textarea id="edit-content-${uniqueId}" style="width: 100%; height: 200px; padding: 10px; background: rgba(0, 0, 0, 0.3); border: 2px solid #ffff00; border-radius: 2px; color: #00ff41; font-family: 'Courier New', monospace; font-size: 12px; resize: vertical;">${escapeHtml(file.content)}</textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button onclick="editEvidenceFile('${file.name}', '${uniqueId}')" style="flex: 1; padding: 12px; background: rgba(255, 255, 0, 0.2); border: 2px solid #ffff00; color: #ffff00; cursor: pointer; font-family: 'Courier New', monospace; font-weight: bold; border-radius: 2px; text-shadow: 0 0 10px rgba(255, 255, 0, 0.5); transition: all 0.3s;">
+                                ✏️ SAVE_CHANGES
+                            </button>
+                            <button onclick="resetEditForm('${uniqueId}', '${file.content}')" style="flex: 1; padding: 12px; background: rgba(0, 255, 255, 0.2); border: 2px solid #00ffff; color: #00ffff; cursor: pointer; font-family: 'Courier New', monospace; font-weight: bold; border-radius: 2px; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); transition: all 0.3s;">
+                                ↻ RESET
+                            </button>
+                        </div>
+                        
+                        <div id="edit-status-${uniqueId}" style="display: none; padding: 15px; background: rgba(0, 255, 65, 0.1); border: 2px solid #00ff41; border-radius: 2px; margin-bottom: 15px; color: #00ff41;"></div>
+                        <div id="edit-result-${uniqueId}"></div>
+                    </div>
+                `;
+            } else if (data.files && data.files.length > 0) {
+                // Fallback to table view
+                html += `<p style="color: #00ffff;"><strong>📁 ${data.message}</strong></p>`;
+                html += '<table style="width: 100%; border-collapse: collapse; margin-top: 15px;">';
+                html += '<tr style="background: rgba(0, 255, 65, 0.2); color: #00ff41;"><th style="padding: 12px; border: 2px solid #00ff41; text-align: left; font-weight: bold; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);">📄 File_Name</th><th style="padding: 12px; border: 2px solid #00ff41; text-align: left; font-weight: bold; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);">💾 File_Size</th><th style="padding: 12px; border: 2px solid #00ff41; text-align: left; font-weight: bold; text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);">🔐 SHA256_Hash</th></tr>';
+                data.files.forEach((file, index) => {
+                    const bgColor = index % 2 === 0 ? 'rgba(0, 255, 65, 0.05)' : 'rgba(0, 255, 255, 0.05)';
+                    html += `<tr style="background: ${bgColor};">
+                        <td style="padding: 10px; border: 1px solid #00ff41; font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold; color: #00ffff;">${escapeHtml(file.name)}</td>
+                        <td style="padding: 10px; border: 1px solid #00ff41; font-weight: bold; color: #00ffff;">${file.size} bytes</td>
+                        <td style="padding: 10px; border: 1px solid #00ff41; font-family: 'Courier New', monospace; font-size: 11px; word-break: break-all; font-weight: bold; background: rgba(0, 255, 65, 0.1); border-left: 3px solid #00ff41;">
+                            <code style="color: #00ff41; text-shadow: 0 0 5px rgba(0, 255, 65, 0.6);">${file.hash.substring(0, 20)}...</code>
+                        </td>
+                    </tr>`;
+                });
+                html += '</table>';
+            } else {
+                html += `<p style="color: #ffff00; text-shadow: 0 0 10px rgba(255, 255, 0, 0.6);"><strong>ℹ️ [NO_EVIDENCE]</strong> Upload evidence files to begin analysis.</p>`;
+            }
+        }
+        
+        return html;
+    }
+    
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function editEvidenceFile(fileName, uniqueId) {
+        const textarea = document.getElementById('edit-content-' + uniqueId);
+        const statusDiv = document.getElementById('edit-status-' + uniqueId);
+        const resultDiv = document.getElementById('edit-result-' + uniqueId);
+        
+        if (!textarea) {
+            console.error('Textarea not found');
+            return;
+        }
+        
+        const newContent = textarea.value;
+        
+        statusDiv.textContent = '🔄 Processing file modification...';
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = 'rgba(0, 255, 255, 0.1)';
+        statusDiv.style.borderColor = '#00ffff';
+        statusDiv.style.color = '#00ffff';
+        
+        fetch('/demo/api/edit-evidence', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                file: fileName,
+                content: newContent
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            statusDiv.style.display = 'block';
+            
+            if (data.status === 'success') {
+                statusDiv.textContent = '✓ File modified successfully!';
+                statusDiv.style.background = 'rgba(0, 255, 65, 0.1)';
+                statusDiv.style.borderColor = '#00ff41';
+                statusDiv.style.color = '#00ff41';
+                
+                // Display comparison
+                let comparisonHtml = `
+                    <h4 style="color: #ffff00; text-shadow: 0 0 10px rgba(255, 255, 0, 0.6); border-bottom: 2px solid #ffff00; padding-bottom: 10px; margin-top: 20px;">📊 [MODIFICATION_REPORT]</h4>
+                `;
+                
+                // Original vs Modified comparison
+                comparisonHtml += `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                        <div style="padding: 15px; background: rgba(0, 255, 65, 0.05); border: 2px solid #00ff41; border-radius: 2px;">
+                            <h5 style="color: #00ff41; margin: 0 0 10px 0;">🔵 [ORIGINAL_STATE]</h5>
+                            <p style="margin: 5px 0; color: #00ffff;"><strong>Hash:</strong></p>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 8px; border-radius: 2px; border-left: 3px solid #00ff41; font-family: 'Courier New', monospace; font-size: 11px; word-break: break-all; color: #00ff41; margin-bottom: 10px;">
+                                ${data.original.hash}
+                            </div>
+                            <p style="margin: 5px 0; color: #00ffff;"><strong>Size:</strong> <span style="color: #00ff41;">${data.original.size} bytes</span></p>
+                        </div>
+                        
+                        <div style="padding: 15px; background: rgba(255, 0, 85, 0.05); border: 2px solid #ff0055; border-radius: 2px;">
+                            <h5 style="color: #ff0055; margin: 0 0 10px 0;">🔴 [MODIFIED_STATE]</h5>
+                            <p style="margin: 5px 0; color: #00ffff;"><strong>Hash:</strong></p>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 8px; border-radius: 2px; border-left: 3px solid #ff0055; font-family: 'Courier New', monospace; font-size: 11px; word-break: break-all; color: #ff0055; margin-bottom: 10px;">
+                                ${data.modified.hash}
+                            </div>
+                            <p style="margin: 5px 0; color: #00ffff;"><strong>Size:</strong> <span style="color: #ff0055;">${data.modified.size} bytes</span></p>
+                        </div>
+                    </div>
+                `;
+                
+                // Tampering Detection Analysis
+                comparisonHtml += `
+                    <div style="padding: 15px; background: rgba(${data.comparison.hashes_match ? '0, 255, 65' : '255, 0, 85'}, 0.1); border: 2px solid ${data.comparison.hashes_match ? '#00ff41' : '#ff0055'}; border-radius: 2px; margin-bottom: 15px;">
+                        <h5 style="margin: 0 0 10px 0; color: ${data.comparison.hashes_match ? '#00ff41' : '#ff0055'}; text-shadow: 0 0 10px rgba(${data.comparison.hashes_match ? '0, 255, 65' : '255, 0, 85'}, 0.6);">🔍 [TAMPERING_DETECTION]</h5>
+                        <ul style="margin: 0; padding-left: 20px; color: #00ffff;">
+                            <li><strong>Content Changed:</strong> <span style="color: ${data.comparison.content_changed ? '#ff0055' : '#00ff41'};">${data.comparison.content_changed ? '✗ YES [EVIDENCE MODIFIED]' : '✓ NO [UNCHANGED]'}</span></li>
+                            <li><strong>Size Changed:</strong> <span style="color: ${data.comparison.size_changed ? '#ff0055' : '#00ff41'};">${data.comparison.size_changed ? '✗ YES' : '✓ NO'}</span></li>
+                            <li><strong>Hash Changed:</strong> <span style="color: ${!data.comparison.hashes_match ? '#ff0055' : '#00ff41'};">${!data.comparison.hashes_match ? '✗ YES [TAMPERING DETECTED!]' : '✓ NO'}</span></li>
+                        </ul>
+                    </div>
+                `;
+                
+                // Forensic Insight
+                comparisonHtml += `
+                    <div style="padding: 15px; background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; border-radius: 2px;">
+                        <h5 style="margin: 0 0 10px 0; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);">💡 [FORENSIC_INSIGHT]</h5>
+                        <p style="margin: 5px 0; color: #00ffff;">
+                            ${data.comparison.hashes_match ? 
+                                'No modification detected - file content remains authentic.' : 
+                                'File modification detected! Even the smallest change in content results in a completely different hash, proving blockchain integrity protection.'}
+                        </p>
+                    </div>
+                `;
+                
+                resultDiv.innerHTML = comparisonHtml;
+            } else {
+                statusDiv.textContent = '❌ ' + data.message;
+                statusDiv.style.background = 'rgba(255, 0, 85, 0.1)';
+                statusDiv.style.borderColor = '#ff0055';
+                statusDiv.style.color = '#ff0055';
+                resultDiv.innerHTML = '';
+            }
+        })
+        .catch(error => {
+            statusDiv.textContent = '❌ Error: ' + error.message;
+            statusDiv.style.background = 'rgba(255, 0, 85, 0.1)';
+            statusDiv.style.borderColor = '#ff0055';
+            statusDiv.style.color = '#ff0055';
+            resultDiv.innerHTML = '';
+        });
+    }
+
+    function resetEditForm(uniqueId, originalContent) {
+        const textarea = document.getElementById('edit-content-' + uniqueId);
+        const statusDiv = document.getElementById('edit-status-' + uniqueId);
+        const resultDiv = document.getElementById('edit-result-' + uniqueId);
+        
+        if (textarea) {
+            textarea.value = originalContent;
+        }
+        if (statusDiv) {
+            statusDiv.style.display = 'none';
+        }
+        if (resultDiv) {
+            resultDiv.innerHTML = '';
+        }
+    }
+</script>
+{% endblock %}

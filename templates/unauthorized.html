@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <div class="badge">🔒</div>
+                <div>
+                    <div class="logo-text">EVIDENCE CHAIN</div>
+                    <div class="department">BLOCKCHAIN VERIFICATION SYSTEM</div>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card" style="text-align: center; padding: 40px;">
+            <h1 style="color: #dc3545; font-size: 48px; margin: 0;">🚫</h1>
+            <h2>Access Denied</h2>
+            <p style="font-size: 16px; color: #666; margin: 20px 0;">
+                Your current role <strong>{{ role }}</strong> does not have permission to access this resource.
+            </p>
+            <p style="color: #999; font-size: 14px;">
+                This page is restricted to administrators only.
+            </p>
+            <a href="/dashboard" class="btn btn-primary" style="margin-top: 20px;">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <footer>
+        <div>🛡️ SECURE EVIDENCE MANAGEMENT SYSTEM 🛡️</div>
+    </footer>
+</body>
+</html>

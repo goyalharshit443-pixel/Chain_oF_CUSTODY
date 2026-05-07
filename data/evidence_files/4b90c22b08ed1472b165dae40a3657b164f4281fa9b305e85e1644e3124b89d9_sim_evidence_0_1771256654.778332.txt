@@ -1,0 +1,5 @@
+SIMULATION TEST FILE 0
+Case: CASE-2026-001-THEFT
+Officer: Officer Smith
+Description: Fingerprint comparison
+Generated: 2026-02-16T15:44:14.784355
