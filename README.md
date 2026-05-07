@@ -1,4 +1,4 @@
-# Professional Evidence Blockchain System
+﻿# Professional Evidence Blockchain System
 
 A secure, enterprise-grade blockchain-based evidence management system designed for law enforcement and forensic investigations. This system ensures evidence integrity through cryptographic hashing and maintains immutable audit trails.
 
@@ -33,7 +33,7 @@ A secure, enterprise-grade blockchain-based evidence management system designed 
 │  (Flask + Talisman + Role-Based Access Control)             │
 └─────────────────────────────────────────────────────────────┘
                               ↓
-         ┌────────────────────────────────────────┐
+         ┌────────────────────────────────────────────────────────┐
          │      Blockchain Logic                   │
          │  (Immutable Block Chain + Verification)│
          └────────────────────────────────────────┘
@@ -85,7 +85,7 @@ Create a `.env` file based on `.env.example`:
 ```bash
 # Flask
 FLASK_ENV=production
-SECRET_KEY=your-super-secure-key-change-this
+SECRET_KEY=your-very-secure-key-change-this
 
 # Storage
 STORAGE_TYPE=local  # or 's3' or 'azure'
@@ -194,25 +194,6 @@ pip install gunicorn
 Run with Gunicorn:
 ```bash
 gunicorn --workers 4 --bind 0.0.0.0:5000 app:app
-```
-
-### NGINX Reverse Proxy
-
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name yourdomain.com;
-    
-    ssl_certificate /path/to/cert.pem;
-    ssl_certificate_key /path/to/key.pem;
-    
-    location / {
-        proxy_pass http://127.0.0.1:5000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-}
 ```
 
 ## 🔍 Key Improvements Over Original
